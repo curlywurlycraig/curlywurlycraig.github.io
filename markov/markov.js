@@ -125,7 +125,7 @@ function generate(markov, prompt) {
     return result;
 }
 
-function reply(markov, input) {
+export function reply(markov, input) {
     const inputTokens = tokenize(normalizeText(input));
     for (word of inputTokens) {
         // TODO: Implement this heuristic:
@@ -152,14 +152,4 @@ function reply(markov, input) {
 let markov = null;
 prepareMarkov().then(m => {
     markov = m
-});
-
-
-/* html bits */
-
-document.getElementById("chat-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const text = document.getElementById("text-input").value;
-    console.log(reply(markov, text));
 });
